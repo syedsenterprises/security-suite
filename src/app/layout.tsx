@@ -33,11 +33,20 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} — Security tools built for India`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${SITE.name} — Security tools built for India`,
     description: SITE.description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,

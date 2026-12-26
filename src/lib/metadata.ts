@@ -7,6 +7,13 @@ interface PageMetaOptions {
   path: string;
 }
 
+const OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name} — Security tools built for India`,
+};
+
 export function buildMetadata({
   title,
   description,
@@ -24,11 +31,13 @@ export function buildMetadata({
       siteName: SITE.name,
       locale: "en_IN",
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
+      images: [OG_IMAGE.url],
     },
   };
 }

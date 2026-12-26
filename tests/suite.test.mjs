@@ -164,3 +164,71 @@ test("built HTML contains valid JSON-LD (Organization, WebSite, FAQPage) and sit
   assert.match(sitemapXml, /https:\/\/security\.syedsenterprises\.org\/products/);
   assert.match(sitemapXml, /https:\/\/security\.syedsenterprises\.org\/grievance/);
 });
+
+test("security headers are configured in next.config.ts and x-powered-by is disabled", () => {
+  const cfg = fs.readFileSync(path.join(ROOT, "next.config.ts"), "utf8");
+  assert.match(cfg, /poweredByHeader:\s*false/);
+  assert.match(cfg, /Content-Security-Policy/);
+  assert.match(cfg, /default-src 'self'/);
+  assert.match(cfg, /script-src 'self' 'unsafe-inline'/);
+  assert.match(cfg, /style-src 'self' 'unsafe-inline'/);
+  assert.match(cfg, /img-src 'self' data: blob:/);
+  assert.match(cfg, /font-src 'self'/);
+  assert.match(cfg, /connect-src 'self'/);
+  assert.match(cfg, /frame-ancestors 'none'/);
+  assert.match(cfg, /object-src 'none'/);
+  assert.match(cfg, /base-uri 'self'/);
+  assert.match(cfg, /form-action 'self'/);
+  assert.match(cfg, /X-Content-Type-Options/);
+  assert.match(cfg, /nosniff/);
+  assert.match(cfg, /Referrer-Policy/);
+  assert.match(cfg, /no-referrer/);
+  assert.match(cfg, /X-Frame-Options/);
+  assert.match(cfg, /DENY/);
+  assert.match(cfg, /Permissions-Policy/);
+  assert.match(cfg, /camera=\(\), microphone=\(\), geolocation=\(\)/);
+});
+
+test("built HTML pages include og:image and twitter:image metadata", () => {
+  const pages = [
+    "index.html",
+    "products.html",
+    "pricing.html",
+    "about.html",
+    "privacy.html",
+    "terms.html",
+    "contact.html",
+    "grievance.html",
+  ];
+  for (const file of pages) {
+    const htmlPath = path.join(ROOT, ".next/server/app", file);
+    assert.ok(fs.existsSync(htmlPath), `Missing built page: ${file}`);
+    const html = fs.readFileSync(htmlPath, "utf8");
+    assert.match(
+      html,
+      /<meta[^>]+property="og:image"[^>]+content="https:\/\/security\.syedsenterprises\.org\/opengraph-image/i,
+      `Missing og:image in ${file}`
+    );
+    assert.match(
+      html,
+      /<meta[^>]+name="twitter:image"[^>]+content="https:\/\/security\.syedsenterprises\.org\/opengraph-image/i,
+      `Missing twitter:image in ${file}`
+    );
+  }
+});
+
+test("README.md, LICENSE, and .github/FUNDING.yml exist with required content", () => {
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  assert.match(readme, /Syeds Enterprises/);
+  assert.match(readme, /Planned pricing — launching soon/);
+  assert.match(readme, /fraud\.syedsenterprises\.org/);
+  assert.match(readme, /founder@syedsenterprises\.org/);
+  assert.ok(!/web3user/i.test(readme), "README must not mention separate Web3 product");
+
+  const license = fs.readFileSync(path.join(ROOT, "LICENSE"), "utf8");
+  assert.match(license, /MIT License/);
+  assert.match(license, /Syeds Enterprises/);
+
+  const funding = fs.readFileSync(path.join(ROOT, ".github/FUNDING.yml"), "utf8");
+  assert.match(funding, /github:\s*syedsenterprises/);
+});
