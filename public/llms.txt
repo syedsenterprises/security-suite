@@ -1,0 +1,42 @@
+# Syeds Enterprises Security Suite
+
+> Security tools built for India by Syeds Enterprises (Hyderabad, India). One suite, one planned subscription, products in Indian languages.
+
+## Live product
+- [Fraud Checker](https://fraud.syedsenterprises.org): 7 scam and risk checkers in 14 Indian languages. Rules decide the verdict; AI explains it in plain words. Free tier available.
+
+## Coming soon products (not live yet)
+- Privacy Shield Pro
+- Call Shield
+- UPI Guard
+- App Scanner
+- Family Shield
+- Business Shield
+
+## Planned pricing (not yet purchasable)
+- Free: ₹0 (active-scam protection, free tier on every product)
+- Plus: ~Rs 147/mo (planned pricing — launching soon)
+- Family: ~Rs 397/mo (planned pricing — launching soon)
+- Business: ~Rs 997/mo (planned pricing — launching soon)
+- Early interest: founder@syedsenterprises.org
+
+## Emergency guidance (always free)
+- National Cyber Crime Helpline: Call 1930
+- National Cyber Crime Reporting Portal: https://cybercrime.gov.in
+- Sanchar Saathi: https://sancharsaathi.gov.in
+
+## Key pages
+- [Home](https://security.syedsenterprises.org/)
+- [Products](https://security.syedsenterprises.org/products)
+- [Pricing](https://security.syedsenterprises.org/pricing)
+- [About](https://security.syedsenterprises.org/about)
+- [Privacy](https://security.syedsenterprises.org/privacy)
+- [Terms](https://security.syedsenterprises.org/terms)
+- [Contact](https://security.syedsenterprises.org/contact)
+- [Grievance Officer](https://security.syedsenterprises.org/grievance)
+
+## Contact & Grievance Officer
+- Founder & Grievance Officer: Syed Shahed
+- Organisation: Syeds Enterprises, Hyderabad, India
+- Email: founder@syedsenterprises.org
+- Grievance timeline: 48-hour acknowledgement, 15-day resolution
